@@ -6,6 +6,17 @@
 - **Where it goes:** a recording on your PC (`Documents\SimTap\recordings`), and, live, to a receiver on your network that speaks the [STP1 format](docs/PROTOCOL.md). SimTap finds the receiver by itself.
 - **How:** raw, exactly as the game wrote it. Decoding, units and race logic belong to the receiver, so a decoding bug can be fixed later and old recordings read again.
 
+## What it is for
+
+You race on one PC, and you want the data somewhere else, or later. SimTap is the part in the middle: it collects, and leaves the use of the data to you.
+
+- **Feed your own live tool.** Build a pit wall, a dashboard, an overlay or a race engineer that runs on another computer. SimTap finds it on the network and sends it everything the game publishes, so your tool needs nothing installed in the game.
+- **Keep a race to study later.** Record the whole session and go back to it for lap times, tyre wear, fuel, strategy or traffic, with every car on the grid that the game shows.
+- **Develop without the game open.** `simtap read --extract` turns a recording into plain files, so you can write and test a decoder on any computer, on real race data, as many times as you like.
+- **Compare before and after a game update.** Recordings hold the raw bytes and the game's version, so you can see what changed in the data.
+
+SimTap has no charts, no lap analysis and no advice of its own: it is for people who build those tools, or who use one that reads the [STP1 format](docs/PROTOCOL.md).
+
 ## What SimTap will never do
 
 SimTap reads your game and sends the data to a receiver you run. That is all it does. These are promises, and each one links to the test or the rule that keeps it true.
