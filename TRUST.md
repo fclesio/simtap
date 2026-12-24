@@ -26,7 +26,7 @@ Recordings include what the game shows, which can contain **other players' names
 ## How you can check
 
 - **Read the code.** It is all here, under Apache-2.0, built only on the Go standard library.
-- **Run the tests.** `go test ./...` runs a recording with fake game data while every network action and every disk write is logged, and fails if any of them leaves this PC and the local network, or SimTap's folders. A scan of the source fails if code opens the network or writes to disk without those two doors, or calls anything that could change another process (`internal/collect/promises_test.go`).
+- **Run the tests.** `go test -p 1 ./...` (with SimTap closed) runs a recording with fake game data while every network action and every disk write is logged, and fails if any of them leaves this PC and the local network, or SimTap's folders. A scan of the source fails if code opens the network or writes to disk without those two doors, or calls anything that could change another process (`internal/collect/promises_test.go`).
 - **Check the download.** Every release has a `SHA256SUMS` file. On Windows: `certutil -hashfile simtap-<version>-windows-amd64.zip SHA256`, and compare.
 - **Watch the network.** Any firewall or network monitor will show SimTap talking only to your local network, unless you set an address outside it.
 - **Release hygiene.** Releases are built with `-trimpath` and checked for user names and build paths before they are published.
