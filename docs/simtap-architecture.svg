@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1740" height="1010" viewBox="0 0 1740 1010" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+<rect width="1740" height="1010" fill="#ffffff"/>
+<text x="20" y="28" font-size="20" font-weight="700" fill="#222">SimTap: how the data flows</text>
+<text x="1720" y="28" font-size="13" fill="#666" text-anchor="end">STP1 records · raw, never decoded · docs/PROTOCOL.md</text>
+<rect x="20" y="70" width="320" height="500" rx="10" fill="#fff4e5" stroke="#d4892b" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="30" y="90" font-size="14" font-weight="700" fill="#222">Le Mans Ultimate (game, Windows)</text>
+<rect x="20" y="600" width="320" height="230" rx="10" fill="#eaf4ff" stroke="#3b7dd8" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="30" y="620" font-size="14" font-weight="700" fill="#222">Automobilista 2 (game, Windows)</text>
+<rect x="410" y="40" width="810" height="930" rx="10" fill="#f3f6f9" stroke="#55606e" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="420" y="60" font-size="14" font-weight="700" fill="#222">SimTap · simtap.exe · one process, Go standard library, read-only</text>
+<rect x="40" y="110" width="280" height="70" rx="6" fill="#ffffff" stroke="#d4892b" stroke-width="1.4"/>
+<text x="50" y="130" font-size="13" font-weight="700" fill="#222">LMU_Data (shared memory)</text>
+<text x="50" y="147" font-size="11.5" fill="#333" xml:space="preserve">327,680 B · the game&#x27;s own map</text>
+<text x="50" y="162" font-size="11.5" fill="#333" xml:space="preserve">~36–42 Hz while driving</text>
+<rect x="40" y="190" width="280" height="80" rx="6" fill="#ffffff" stroke="#d4892b" stroke-width="1.4"/>
+<text x="50" y="210" font-size="13" font-weight="700" fill="#222">$rFactor2SMMP_* (6 maps, optional)</text>
+<text x="50" y="227" font-size="11.5" fill="#333" xml:space="preserve">only with the rF2 plugin installed</text>
+<text x="50" y="242" font-size="11.5" fill="#333" xml:space="preserve">Telemetry, Scoring, Rules,</text>
+<text x="50" y="257" font-size="11.5" fill="#333" xml:space="preserve">Extended, Weather, PitInfo</text>
+<rect x="40" y="280" width="280" height="70" rx="6" fill="#ffffff" stroke="#d4892b" stroke-width="1.4"/>
+<text x="50" y="300" font-size="13" font-weight="700" fill="#222">Local REST API 127.0.0.1:6397</text>
+<text x="50" y="317" font-size="11.5" fill="#333" xml:space="preserve">the game&#x27;s own catalogue of routes</text>
+<text x="50" y="332" font-size="11.5" fill="#333" xml:space="preserve">runs on the game&#x27;s thread</text>
+<rect x="40" y="365" width="280" height="70" rx="6" fill="#ffffff" stroke="#d4892b" stroke-width="1.4"/>
+<text x="50" y="385" font-size="13" font-weight="700" fill="#222">Interface websocket 127.0.0.1:6398</text>
+<text x="50" y="402" font-size="11.5" fill="#333" xml:space="preserve">topic LiveStandings</text>
+<text x="50" y="417" font-size="11.5" fill="#333" xml:space="preserve">whole grid, penalties</text>
+<rect x="40" y="450" width="280" height="100" rx="6" fill="#ffffff" stroke="#d4892b" stroke-width="1.4"/>
+<text x="50" y="470" font-size="13" font-weight="700" fill="#222">Game folder (files)</text>
+<text x="50" y="487" font-size="11.5" fill="#333" xml:space="preserve">UserData/Log/Results/*.xml (per session)</text>
+<text x="50" y="502" font-size="11.5" fill="#333" xml:space="preserve">Support/SharedMemoryInterface (SDK header)</text>
+<text x="50" y="517" font-size="11.5" fill="#333" xml:space="preserve">CustomPluginVariables.JSON</text>
+<text x="50" y="532" font-size="11.5" fill="#333" xml:space="preserve">Steam build, exe version</text>
+<rect x="40" y="640" width="280" height="80" rx="6" fill="#ffffff" stroke="#3b7dd8" stroke-width="1.4"/>
+<text x="50" y="660" font-size="13" font-weight="700" fill="#222">$pcars2$ (shared memory)</text>
+<text x="50" y="677" font-size="11.5" fill="#333" xml:space="preserve">24,576 B (Project CARS 2 layout)</text>
+<text x="50" y="692" font-size="11.5" fill="#333" xml:space="preserve">~40 Hz in a session, still in menus</text>
+<text x="50" y="707" font-size="11.5" fill="#333" xml:space="preserve">Options → System → Shared Memory</text>
+<rect x="40" y="735" width="280" height="75" rx="6" fill="#ffffff" stroke="#3b7dd8" stroke-width="1.4"/>
+<text x="50" y="755" font-size="13" font-weight="700" fill="#222">Game UDP 5606 (optional)</text>
+<text x="50" y="772" font-size="11.5" fill="#333" xml:space="preserve">the game&#x27;s own UDP telemetry</text>
+<text x="50" y="787" font-size="11.5" fill="#333" xml:space="preserve">not recorded; can be passed on</text>
+<rect x="430" y="100" width="310" height="135" rx="6" fill="#ffffff" stroke="#55606e" stroke-width="1.4"/>
+<text x="440" y="120" font-size="13" font-weight="700" fill="#222">shm.Poller · memory loop 200 Hz</text>
+<text x="440" y="137" font-size="11.5" fill="#333" xml:space="preserve">versioned maps: begin/end counter, copy until</text>
+<text x="440" y="152" font-size="11.5" fill="#333" xml:space="preserve">  they agree (3 tries, else TORN), cut at car count</text>
+<text x="440" y="167" font-size="11.5" fill="#333" xml:space="preserve">whole maps: ≤ 50 Hz from the previous read,</text>
+<text x="440" y="182" font-size="11.5" fill="#333" xml:space="preserve">  two equal copies = whole frame, stored on change</text>
+<text x="440" y="197" font-size="11.5" fill="#333" xml:space="preserve">maps opened only if they exist: FILE_MAP_READ</text>
+<rect x="430" y="260" width="310" height="105" rx="6" fill="#ffffff" stroke="#55606e" stroke-width="1.4"/>
+<text x="440" y="280" font-size="13" font-weight="700" fill="#222">rest.Poller · 1 s rounds, GET only</text>
+<text x="440" y="297" font-size="11.5" fill="#333" xml:space="preserve">extras only inside a session</text>
+<text x="440" y="312" font-size="11.5" fill="#333" xml:space="preserve">driving: few routes at 1–5 s, rest 30 s</text>
+<text x="440" y="327" font-size="11.5" fill="#333" xml:space="preserve">slow or failing route waits 10 s → 5 min</text>
+<text x="440" y="342" font-size="11.5" fill="#333" xml:space="preserve">never: secrets, account, actions</text>
+<rect x="430" y="380" width="310" height="70" rx="6" fill="#ffffff" stroke="#55606e" stroke-width="1.4"/>
+<text x="440" y="400" font-size="13" font-weight="700" fill="#222">ws.Listener</text>
+<text x="440" y="417" font-size="11.5" fill="#333" xml:space="preserve">one SUB LiveStandings per connection</text>
+<text x="440" y="432" font-size="11.5" fill="#333" xml:space="preserve">pongs and close only; reconnects 2–30 s</text>
+<rect x="430" y="470" width="310" height="85" rx="6" fill="#ffffff" stroke="#55606e" stroke-width="1.4"/>
+<text x="440" y="490" font-size="13" font-weight="700" fill="#222">lmu · results watcher + manifest</text>
+<text x="440" y="507" font-size="11.5" fill="#333" xml:space="preserve">results XML once it stops growing (5 s scan)</text>
+<text x="440" y="522" font-size="11.5" fill="#333" xml:space="preserve">SDK header: name, size, SHA-256 only</text>
+<text x="440" y="537" font-size="11.5" fill="#333" xml:space="preserve">plugin settings copied whole</text>
+<rect x="430" y="735" width="310" height="70" rx="6" fill="#ffffff" stroke="#55606e" stroke-width="1.4"/>
+<text x="440" y="755" font-size="13" font-weight="700" fill="#222">forward (optional --forward-udp)</text>
+<text x="440" y="772" font-size="11.5" fill="#333" xml:space="preserve">listens on the game&#x27;s port, no reuse</text>
+<text x="440" y="787" font-size="11.5" fill="#333" xml:space="preserve">passes each packet on, unchanged</text>
+<rect x="430" y="575" width="310" height="70" rx="6" fill="#ffffff" stroke="#55606e" stroke-width="1.4"/>
+<text x="440" y="595" font-size="13" font-weight="700" fill="#222">Process snapshot (every 10 s)</text>
+<text x="440" y="612" font-size="11.5" fill="#333" xml:space="preserve">which game runs: hints for the driver,</text>
+<text x="440" y="627" font-size="11.5" fill="#333" xml:space="preserve">pause LMU extras while only AMS2 runs</text>
+<rect x="790" y="100" width="410" height="75" rx="6" fill="#e9f7ef" stroke="#2f8f5b" stroke-width="1.4"/>
+<text x="800" y="120" font-size="13" font-weight="700" fill="#222">games · one profile per game</text>
+<text x="800" y="137" font-size="11.5" fill="#333" xml:space="preserve">LMU, AMS2: maps, primary map, health line,</text>
+<text x="800" y="152" font-size="11.5" fill="#333" xml:space="preserve">executables, hints, extras · core names no game</text>
+<rect x="790" y="255" width="410" height="130" rx="6" fill="#e9f7ef" stroke="#2f8f5b" stroke-width="1.4"/>
+<text x="800" y="275" font-size="13" font-weight="700" fill="#222">output.Output · queue → sinks (own goroutine)</text>
+<text x="800" y="292" font-size="11.5" fill="#333" xml:space="preserve">sequence per source · monotonic + wall clock</text>
+<text x="800" y="307" font-size="11.5" fill="#333" xml:space="preserve">memory: XOR with previous frame + zlib 6,</text>
+<text x="800" y="322" font-size="11.5" fill="#333" xml:space="preserve">  key frame at least every 1 s (~5–20× smaller)</text>
+<text x="800" y="337" font-size="11.5" fill="#333" xml:space="preserve">REST, websocket, control: JSON (zlib ≥ 256 B)</text>
+<text x="800" y="352" font-size="11.5" fill="#333" xml:space="preserve">ring of 4096: a full queue drops the oldest, never blocks</text>
+<rect x="790" y="410" width="410" height="70" rx="6" fill="#e9f7ef" stroke="#2f8f5b" stroke-width="1.4"/>
+<text x="800" y="430" font-size="13" font-weight="700" fill="#222">FileSink · STP1 records, whole</text>
+<text x="800" y="447" font-size="11.5" fill="#333" xml:space="preserve">1 MB buffer, flushed every second</text>
+<text x="800" y="462" font-size="11.5" fill="#333" xml:space="preserve">capture.simtap (+ summary.json, sdk/)</text>
+<rect x="790" y="500" width="410" height="75" rx="6" fill="#e9f7ef" stroke="#2f8f5b" stroke-width="1.4"/>
+<text x="800" y="520" font-size="13" font-weight="700" fill="#222">UDPSink · STP1 datagrams ≤ 1200 B</text>
+<text x="800" y="537" font-size="11.5" fill="#333" xml:space="preserve">records split in fragments (40 B header each)</text>
+<text x="800" y="552" font-size="11.5" fill="#333" xml:space="preserve">answers the receiver&#x27;s ping STPP → STPQ</text>
+<rect x="790" y="595" width="410" height="90" rx="6" fill="#e9f7ef" stroke="#2f8f5b" stroke-width="1.4"/>
+<text x="800" y="615" font-size="13" font-weight="700" fill="#222">discovery</text>
+<text x="800" y="632" font-size="11.5" fill="#333" xml:space="preserve">hello {simtap, version, run_id} → UDP 5609, broadcast</text>
+<text x="800" y="647" font-size="11.5" fill="#333" xml:space="preserve">  of each physical network until a receiver answers</text>
+<text x="800" y="662" font-size="11.5" fill="#333" xml:space="preserve">then unicast every 5 s; silent receiver keeps the data</text>
+<rect x="790" y="705" width="410" height="100" rx="6" fill="#e9f7ef" stroke="#2f8f5b" stroke-width="1.4"/>
+<text x="800" y="725" font-size="13" font-weight="700" fill="#222">Screen, health and logs</text>
+<text x="800" y="742" font-size="11.5" fill="#333" xml:space="preserve">✓ game · ✓ Sending to … · LMU 41 Hz · network kB/s</text>
+<text x="800" y="757" font-size="11.5" fill="#333" xml:space="preserve">hints with what to do · one SimTap per PC</text>
+<text x="800" y="772" font-size="11.5" fill="#333" xml:space="preserve">STATS record every 5 s · logs 20 / 14 days / 100 MB</text>
+<text x="800" y="787" font-size="11.5" fill="#333" xml:space="preserve">run.json: a run that did not finish is reported</text>
+<rect x="430" y="845" width="360" height="105" rx="6" fill="#fdecea" stroke="#c0392b" stroke-width="1.4"/>
+<text x="440" y="865" font-size="13" font-weight="700" fill="#222">netscope · the only door to the network</text>
+<text x="440" y="882" font-size="11.5" fill="#333" xml:space="preserve">game API: this PC only, GET only, no proxy</text>
+<text x="440" y="897" font-size="11.5" fill="#333" xml:space="preserve">receiver: local network (warning if outside)</text>
+<text x="440" y="912" font-size="11.5" fill="#333" xml:space="preserve">every socket logged for the tests</text>
+<text x="440" y="927" font-size="11.5" fill="#333" xml:space="preserve">never the internet on its own</text>
+<rect x="820" y="845" width="380" height="105" rx="6" fill="#fdecea" stroke="#c0392b" stroke-width="1.4"/>
+<text x="830" y="865" font-size="13" font-weight="700" fill="#222">files · the only door to the disk</text>
+<text x="830" y="882" font-size="11.5" fill="#333" xml:space="preserve">writes only in Documents\SimTap and --out</text>
+<text x="830" y="897" font-size="11.5" fill="#333" xml:space="preserve">never in the game&#x27;s folders</text>
+<text x="830" y="912" font-size="11.5" fill="#333" xml:space="preserve">every write logged for the tests</text>
+<rect x="1300" y="380" width="420" height="120" rx="6" fill="#f4effb" stroke="#7a4fc4" stroke-width="1.4"/>
+<text x="1310" y="400" font-size="13" font-weight="700" fill="#222">This PC · Documents\SimTap</text>
+<text x="1310" y="417" font-size="11.5" fill="#333" xml:space="preserve">recordings\&lt;game&gt;_&lt;date&gt;\capture.simtap</text>
+<text x="1310" y="432" font-size="11.5" fill="#333" xml:space="preserve">  summary.json · sdk\manifest.json · plugin settings</text>
+<text x="1310" y="447" font-size="11.5" fill="#333" xml:space="preserve">logs\simtap-&lt;date&gt;.log · simtap report (zip)</text>
+<text x="1310" y="462" font-size="11.5" fill="#333" xml:space="preserve">LMU ~3 GB/h · AMS2 ~115 MB/h</text>
+<rect x="1300" y="530" width="420" height="165" rx="6" fill="#f4effb" stroke="#7a4fc4" stroke-width="1.4"/>
+<text x="1310" y="550" font-size="13" font-weight="700" fill="#222">Receiver on the local network</text>
+<text x="1310" y="567" font-size="11.5" fill="#333" xml:space="preserve">UDP 5607: STP1 datagrams in</text>
+<text x="1310" y="582" font-size="11.5" fill="#333" xml:space="preserve">  reassemble by (run, source, seq), drop after 1 s</text>
+<text x="1310" y="597" font-size="11.5" fill="#333" xml:space="preserve">  undo the delta (wait for a key frame after a loss)</text>
+<text x="1310" y="612" font-size="11.5" fill="#333" xml:space="preserve">  decode the game&#x27;s structures, units, race logic</text>
+<text x="1310" y="627" font-size="11.5" fill="#333" xml:space="preserve">UDP 5609: answers the hello {receiver, name, port, status}</text>
+<text x="1310" y="642" font-size="11.5" fill="#333" xml:space="preserve">ping STPP/STPQ: round trip</text>
+<rect x="1300" y="735" width="420" height="70" rx="6" fill="#f4effb" stroke="#7a4fc4" stroke-width="1.4"/>
+<text x="1310" y="755" font-size="13" font-weight="700" fill="#222">The driver&#x27;s other apps (optional)</text>
+<text x="1310" y="772" font-size="11.5" fill="#333" xml:space="preserve">receive the game&#x27;s UDP, unchanged</text>
+<polyline points="320,145 430,145" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="330.05" y="127.0" width="89.89999999999999" height="14" rx="3" fill="#ffffff" opacity="0.95"/>
+<text x="375.0" y="137.5" font-size="10.5" fill="#444" text-anchor="middle">FILE_MAP_READ</text>
+<polyline points="320,230 375,230 375,190 430,190" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="320,680 390,680 390,215 430,215" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="320,312 430,312" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="345.8" y="294.0" width="58.4" height="14" rx="3" fill="#ffffff" opacity="0.95"/>
+<text x="375.0" y="304.5" font-size="10.5" fill="#444" text-anchor="middle">HTTP GET</text>
+<polyline points="320,405 430,405" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="355.25" y="387.0" width="39.5" height="14" rx="3" fill="#ffffff" opacity="0.95"/>
+<text x="375.0" y="397.5" font-size="10.5" fill="#444" text-anchor="middle">1 SUB</text>
+<polyline points="320,505 430,505" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="339.5" y="487.0" width="71.0" height="14" rx="3" fill="#ffffff" opacity="0.95"/>
+<text x="375.0" y="497.5" font-size="10.5" fill="#444" text-anchor="middle">read files</text>
+<polyline points="320,770 430,770" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="361.55" y="752.0" width="26.9" height="14" rx="3" fill="#ffffff" opacity="0.95"/>
+<text x="375.0" y="762.5" font-size="10.5" fill="#444" text-anchor="middle">UDP</text>
+<polyline points="740,167 765,167 765,280 790,280" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="740,312 790,312" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="740,415 765,415 765,340 790,340" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="740,512 765,512 765,365 790,365" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="995,385 995,410" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="1200,360 1230,360 1230,525 1200,525" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="1200,445 1300,445" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="1200,555 1300,555" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="1198.75" y="537.0" width="102.5" height="14" rx="3" fill="#ffffff" opacity="0.95"/>
+<text x="1250.0" y="547.5" font-size="10.5" fill="#444" text-anchor="middle">STP1 · UDP 5607</text>
+<polyline points="1200,640 1300,640" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="1208.2" y="622.0" width="83.6" height="14" rx="3" fill="#ffffff" opacity="0.95"/>
+<text x="1250.0" y="632.5" font-size="10.5" fill="#444" text-anchor="middle">hello · 5609</text>
+<polyline points="995,595 995,575" fill="none" stroke="#444" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<polyline points="740,790 760,790 760,825 1260,825 1260,770 1300,770" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="974.5" y="807.0" width="71.0" height="14" rx="3" fill="#ffffff" opacity="0.95"/>
+<text x="1010.0" y="817.5" font-size="10.5" fill="#444" text-anchor="middle">same bytes</text>
+<polyline points="790,137 740,137" fill="none" stroke="#444" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<rect x="748.4" y="119.0" width="33.2" height="14" rx="3" fill="#ffffff" opacity="0.95"/>
+<text x="765.0" y="129.5" font-size="10.5" fill="#444" text-anchor="middle">maps</text>
+</svg>
