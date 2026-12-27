@@ -178,3 +178,31 @@ func TestSession(t *testing.T) {
 		t.Fatalf("%d messages, %d bytes", l.Messages.Load(), l.Bytes.Load())
 	}
 }
+
+// TestReconnectsSoonAfterLive checks that a session that worked resets the wait.
+//
+// The game closes the socket between sessions of a race weekend; each time the
+// wait must start again from the first step, not grow to 30 s.
+//
+// Parameters:
+//   - t (*testing.T): the test handle; failures are reported on it.
+func TestReconnectsSoonAfterLive(t *testing.T) {
+	old := retry
+	retry = []time.Duration{10 * time.Millisecond, time.Hour}
+	defer func() { retry = old }()
+	conns := make(chan struct{}, 100)
+	u := serve(t, func(c net.Conn, br *bufio.Reader) {
+		readFrame(br) // the subscription, then the game closes
+		conns <- struct{}{}
+	})
+	l := New(u, make(chanSink, 10), func(string) {})
+	l.Start()
+	defer l.Stop()
+	for i := 1; i <= 3; i++ {
+		select {
+		case <-conns:
+		case <-time.After(3 * time.Second):
+			t.Fatalf("connection %d never came", i)
+		}
+	}
+}

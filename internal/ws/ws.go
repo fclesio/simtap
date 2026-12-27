@@ -183,8 +183,8 @@ func (l *Listener) wait(d time.Duration) bool {
 
 // run keeps a session open until Stop.
 //
-// A failed session waits longer each time (2, 5, 10, then 30 s). While another
-// game is live it does not connect.
+// Each failed try waits longer (2, 5, 10, then 30 s); a session that got through
+// starts the waits again. While another game is live it does not connect.
 //
 // Side effects: connects to this PC and records messages.
 func (l *Listener) run() {
@@ -209,9 +209,8 @@ func (l *Listener) run() {
 			return
 		default:
 		}
-		if err == nil {
+		if l.state == "live" { // it had connected: start again from the shortest wait
 			fails = 0
-			continue
 		}
 		fails++
 		w := retry[min(fails, len(retry))-1]
