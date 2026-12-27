@@ -52,7 +52,7 @@ func dictionary() map[string]any {
 		srcs = append(srcs, map[string]any{"id": id, "name": record.SourceName(id), "type": "rest", "game": "lmu",
 			"base": "http://127.0.0.1:6397", "paths": paths})
 	}
-	srcs = append(srcs, map[string]any{"id": record.SrcWSUI, "name": record.SourceName(record.SrcWSUI), "type": "websocket",
+	srcs = append(srcs, map[string]any{"id": uint8(record.SrcWSUI), "name": record.SourceName(record.SrcWSUI), "type": "websocket",
 		"game": "lmu", "url": ws.URL, "topic": "LiveStandings"})
 	for id, what := range control {
 		srcs = append(srcs, map[string]any{"id": id, "name": record.SourceName(id), "type": "control", "payload": "json", "what": what})
